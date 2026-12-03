@@ -14,3 +14,8 @@
 ## Closed 2026-11-09
 
 - [x] **[TOOL-03]** Upgrade Autonomos to 0.8.4 and migrate records to artifact format 2 `Priority: 🔵` `Complexity: S` `Completed: 2026-11-09`
+
+## Closed 2026-12-03
+
+- [x] **[PROT-01]** Refresh protocol context and align toolchain metadata `Priority: 🟠 High` `Complexity: S` `Completed: 2026-12-03` — ISS-04
+- [x] **[DOC-02]** Record positioning and align published docs with the real API `Priority: 🟠 High` `Complexity: M` `Completed: 2026-12-03` — ISS-01, ISS-02

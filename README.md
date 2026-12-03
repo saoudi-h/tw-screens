@@ -4,9 +4,9 @@
 
 # tw-screens
 
-**`tw-screens`** is a lightweight TypeScript library for managing responsive breakpoints dynamically. Inspired by Tailwind CSS, `tw-screens` lets you define custom breakpoints and use hooks to handle UI responsiveness, all while staying compatible with Tailwind's screen configuration.
+**`tw-screens`** is a lightweight TypeScript library that turns Tailwind-style breakpoints into typed React hooks. It is meant for the cases where CSS responsive utilities are not enough: conditional rendering and logic changes at a breakpoint.
 
-- **Size**: 4.19 KB (compressed)
+- **Size**: ~4.5 kB ESM (~1.8 kB gzipped)
 - **Type-safe**: Full TypeScript support for optimal DX
 - **Coverage**: 90%+ test coverage
 - **Compatibility**: Tailwind CSS breakpoint API
@@ -18,10 +18,10 @@
 ## Features
 
 - **Dynamic Breakpoints**: Customizable breakpoints on the fly.
-- **Tailwind Compatible**: Same screen API for easy integration.
+- **Tailwind-style screens**: `min`, `max` and `raw` values with the same shape as Tailwind breakpoints.
 - **Responsive Hooks**: Includes `useScreen`, `useScreenReverse`, `useScreenValue`, and `useScreenEffect`.
 - **Optimized Performance**: Efficient management via BreakpointManager without requiring a provider.
-- **Lightweight**: 4.19 KB size keeps your bundle small.
+- **Lightweight**: ~4.5 kB ESM (~1.8 kB gzipped) keeps your bundle small.
 - **SSR Compatible**: Works seamlessly with server-side rendering.
 
 ---
@@ -85,22 +85,24 @@ import { screens } from './screens'
 export const { useScreen, useScreenReverse, useScreenValue, useScreenEffect } = create(screens)
 ```
 
-3. **Integrate with Tailwind CSS**
+3. **Keep visual breakpoints in CSS (Tailwind v4)**
 
-Add your screens to Tailwind to sync breakpoints.
+Tailwind v4 holds screens in CSS, not in `tailwind.config.js`. Use native responsive utilities for visual changes and keep your JavaScript breakpoint names for logic-only decisions.
 
-```typescript
-// tailwind.config.js
-const { screens } = require('./screens')
+```css
+/* app.css */
+@import "tailwindcss";
 
-module.exports = {
-    theme: {
-        screens: {
-            ...screens,
-        },
-    },
+@theme {
+    --breakpoint-sm: 40rem;
+    --breakpoint-md: 48rem;
+    --breakpoint-lg: 64rem;
+    --breakpoint-xl: 80rem;
+    --breakpoint-2xl: 96rem;
 }
 ```
+
+The JS `screens` object above is intentionally independent: duplicating the values is cheap, and it prevents visual and logical breakpoints from being silently coupled.
 
 4. **Use Hooks in Components**
 
@@ -125,7 +127,7 @@ export default ExampleComponent;
 Define custom breakpoints directly using CSS media queries.
 
 ```typescript
-import { useBreakpoint } from 'tw-screens/hooks';
+import { useBreakpoint } from 'tw-screens';
 
 function CustomRawBreakpointComponent() {
   const isWideScreen = useBreakpoint({ raw: "screen and (min-width: 1400px)" });
@@ -134,35 +136,28 @@ function CustomRawBreakpointComponent() {
 }
 ```
 
-### Two Ways to Use `tw-screens`
+### Typed hooks or ad-hoc breakpoints
 
-1. **With Tailwind Screens**: Define breakpoints with Tailwind and sync them:
-
-    ```typescript
-    theme: {
-      screens: {
-        ...screens
-      }
-    }
-    ```
-
-    Default Tailwind configuration users can create hooks without a custom object:
+1. **Typed hooks with `create()`**: define your logical screens once at module level and get typed hook names. Calling `create()` without arguments uses the default Tailwind-compatible screens:
 
     ```typescript
     import { create } from 'tw-screens'
+
     export const { useScreen, useScreenReverse, useScreenValue, useScreenEffect } = create()
     ```
 
-2. **Ad-hoc Breakpoints with `useBreakpoint`**: Use for one-off breakpoints:
+2. **Ad-hoc breakpoints with `useBreakpoint`**: use for one-off decisions without a shared configuration:
 
     ```typescript
-    import { useBreakpoint } from 'tw-screens/hooks';
+    import { useBreakpoint } from 'tw-screens';
 
     const ExampleComponent = () => {
       const isMediumScreen = useBreakpoint("850px");
       return <div>{isMediumScreen ? "Medium Screen" : "Other Screen"}</div>;
     };
     ```
+
+Both APIs are exported from the package root; there is no `tw-screens/hooks` subpath.
 
 ---
 
@@ -177,29 +172,33 @@ function CustomRawBreakpointComponent() {
 - **`useBreakpointReverse(breakpoint: ScreenValue): boolean`**
     - Provides the opposite of `useBreakpoint`.
 
-For more details, check the [documentation](./docs).
+All hooks are based on `useSyncExternalStore`. The server snapshot is `false`: on SSR the first client render matches the server, then updates when a media query is evaluated. Style-first differences should stay in CSS to avoid visible flashes.
+
+Requires React 18 or later. Development requires Node 22.22.2+ or 24.15+ (Node 23 is not supported by the toolchain).
+
+For more details, check the [documentation](./docs/README.md).
 
 ---
 
 ## Tailwind v4 & Best Practices
 
-With the release of Tailwind v4, configuration has moved from `tailwind.config.js` to pure CSS using the `@theme` directive. Because `tw-screens` historically relied on sharing the JavaScript configuration object, here is the recommended approach moving forward:
+Tailwind v4 moved screens from `tailwind.config.js` to CSS `@theme`. This package is deliberately **not** a replacement for responsive utilities:
 
-1. **CSS First**: Always prefer using Tailwind's native responsive utility classes (e.g., `hidden md:block`) instead of JavaScript hooks when possible. CSS is faster, doesn't trigger React re-renders, and avoids Server-Side Rendering (SSR) flashes of unstyled content (FOUC).
-2. **When to use `tw-screens`**: Use these hooks *only* when your application requires conditional rendering of heavy components or logic changes across breakpoints (e.g., rendering a complex `Drawer` component on mobile instead of a `Sidebar`).
-3. **Using with v4**: You can still use `tw-screens` in a Tailwind v4 project by defining your custom logic breakpoints directly via `create()` or `useBreakpoint()`, keeping your logical breakpoints separate from your purely visual CSS breakpoints.
+1. **CSS first**: prefer native utilities such as `hidden md:block` for anything visual. CSS is faster, does not re-render React trees and avoids SSR flashes.
+2. **Hooks only for logic**: mount or unmount a heavy component, swap a data source or run breakpoint-dependent logic — cases CSS cannot express.
+3. **Separate concerns**: define visual breakpoints in CSS `@theme` and logical breakpoints with `create()` or `useBreakpoint()`. Duplicating a few values is preferable to coupling the two layers.
 
 ---
 
 ## Problem Solved
 
-`tw-screens` simplifies responsive UIs in React, supporting custom breakpoints and easy Tailwind integration while ensuring type safety and performance.
+`tw-screens` gives React a typed, provider-free signal when a breakpoint must change what the application renders or does.
 
-- **Type Safety**: Reliable, type-checked breakpoints.
-- **Tailwind Integration**: Share breakpoints with Tailwind without loading the full config.
-- **Performance**: Efficient breakpoint management without providers.
-- **SSR Compatible**: Works smoothly with server-side rendering.
-- **No Dependencies**: Lightweight and conflict-free.
+- **Type safety**: breakpoint names are inferred from your configuration.
+- **Narrow scope**: conditional rendering and logic, not visual styling.
+- **Performance**: typed hooks share one `BreakpointManager` per configuration; ad-hoc hooks own a single media query.
+- **SSR aware**: explicit `false` server snapshot with client-side update.
+- **No runtime dependencies** beyond the React peer.
 
 ---
 

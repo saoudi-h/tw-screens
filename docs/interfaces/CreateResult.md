@@ -6,20 +6,26 @@
 
 # Interface: CreateResult\<Screens\>
 
+Defined in: [managers/create.ts:21](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/managers/create.ts#L21)
+
 Defines the return type of the `create` function, providing hooks for working
 with screen breakpoints.
 
 ## Type Parameters
 
-• **Screens** *extends* [`ScreensConfig`](../type-aliases/ScreensConfig.md)
+### Screens
+
+`Screens` *extends* [`ScreensConfig`](../type-aliases/ScreensConfig.md)
 
 A configuration of breakpoints.
 
 ## Properties
 
-### useBreakpointManager()
+### useBreakpointManager
 
 > **useBreakpointManager**: () => `BreakpointManager`\<`Screens`\>
+
+Defined in: [managers/create.ts:79](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/managers/create.ts#L79)
 
 Provides access to the `BreakpointManager` instance managing the specified breakpoints.
 
@@ -29,15 +35,13 @@ Provides access to the `BreakpointManager` instance managing the specified break
 
 The singleton instance of `BreakpointManager`.
 
-#### Defined in
-
-[managers/create.ts:79](https://github.com/saoudi-h/tw-screens/blob/71d2425cc2e58b55501e1e18610c4fc42dac0eb6/src/managers/create.ts#L79)
-
 ***
 
-### useScreen()
+### useScreen
 
-> **useScreen**: (`breakpointName`, `options`?) => `boolean`
+> **useScreen**: (`breakpointName`, `options?`) => `boolean`
+
+Defined in: [managers/create.ts:28](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/managers/create.ts#L28)
 
 Determines if a specified breakpoint is currently matched.
 
@@ -45,7 +49,7 @@ Determines if a specified breakpoint is currently matched.
 
 ##### breakpointName
 
-`Screens` *extends* readonly `string`[] ? `Screens`\<`Screens`\>\[`number`\] : `Extract`\<keyof `Screens`, `string`\>
+`Screens` *extends* readonly `string`[] ? `Screens`\[`number`\] : `Extract`\<keyof `Screens`, `string`\>
 
 The name of the breakpoint to check.
 
@@ -61,15 +65,13 @@ Options to modify the matching behavior.
 
 `true` if the breakpoint is matched; `false` otherwise.
 
-#### Defined in
-
-[managers/create.ts:28](https://github.com/saoudi-h/tw-screens/blob/71d2425cc2e58b55501e1e18610c4fc42dac0eb6/src/managers/create.ts#L28)
-
 ***
 
-### useScreenEffect()
+### useScreenEffect
 
-> **useScreenEffect**: (`breakpointName`, `effect`, `deps`?) => `void`
+> **useScreenEffect**: (`breakpointName`, `effect`, `deps?`) => `void`
+
+Defined in: [managers/create.ts:52](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/managers/create.ts#L52)
 
 Runs an effect when a specified breakpoint is matched or not.
 
@@ -77,7 +79,7 @@ Runs an effect when a specified breakpoint is matched or not.
 
 ##### breakpointName
 
-`Screens` *extends* readonly `string`[] ? `Screens`\<`Screens`\>\[`number`\] : `Extract`\<keyof `Screens`, `string`\>
+`Screens` *extends* readonly `string`[] ? `Screens`\[`number`\] : `Extract`\<keyof `Screens`, `string`\>
 
 The name of the breakpoint to observe.
 
@@ -97,15 +99,13 @@ Optional dependencies to control when the effect should re-run.
 
 `void`
 
-#### Defined in
-
-[managers/create.ts:52](https://github.com/saoudi-h/tw-screens/blob/71d2425cc2e58b55501e1e18610c4fc42dac0eb6/src/managers/create.ts#L52)
-
 ***
 
-### useScreenReverse()
+### useScreenReverse
 
 > **useScreenReverse**: (`breakpointName`) => `boolean`
+
+Defined in: [managers/create.ts:40](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/managers/create.ts#L40)
 
 Determines if a specified breakpoint is currently not matched.
 
@@ -113,7 +113,7 @@ Determines if a specified breakpoint is currently not matched.
 
 ##### breakpointName
 
-`Screens` *extends* readonly `string`[] ? `Screens`\<`Screens`\>\[`number`\] : `Extract`\<keyof `Screens`, `string`\>
+`Screens` *extends* readonly `string`[] ? `Screens`\[`number`\] : `Extract`\<keyof `Screens`, `string`\>
 
 The name of the breakpoint to check.
 
@@ -123,29 +123,31 @@ The name of the breakpoint to check.
 
 `true` if the breakpoint is not matched; `false` otherwise.
 
-#### Defined in
-
-[managers/create.ts:40](https://github.com/saoudi-h/tw-screens/blob/71d2425cc2e58b55501e1e18610c4fc42dac0eb6/src/managers/create.ts#L40)
-
 ***
 
-### useScreenValue()
+### useScreenValue
 
 > **useScreenValue**: \<`T`, `U`\>(`breakpointName`, `valid`, `invalid`) => `T` \| `U`
+
+Defined in: [managers/create.ts:67](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/managers/create.ts#L67)
 
 Returns a specified value based on whether the breakpoint is matched or not.
 
 #### Type Parameters
 
-• **T**
+##### T
 
-• **U**
+`T`
+
+##### U
+
+`U`
 
 #### Parameters
 
 ##### breakpointName
 
-`Screens` *extends* readonly `string`[] ? `Screens`\<`Screens`\>\[`number`\] : `Extract`\<keyof `Screens`, `string`\>
+`Screens` *extends* readonly `string`[] ? `Screens`\[`number`\] : `Extract`\<keyof `Screens`, `string`\>
 
 The name of the breakpoint to check.
 
@@ -166,7 +168,3 @@ The value returned if the breakpoint is not matched.
 `T` \| `U`
 
 Either `valid` or `invalid` based on the match state.
-
-#### Defined in
-
-[managers/create.ts:67](https://github.com/saoudi-h/tw-screens/blob/71d2425cc2e58b55501e1e18610c4fc42dac0eb6/src/managers/create.ts#L67)

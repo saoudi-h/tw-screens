@@ -8,6 +8,8 @@
 
 > **useBreakpointReverse**(`breakpoint`): `boolean`
 
+Defined in: [hooks/useBreakpointReverse.ts:19](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/hooks/useBreakpointReverse.ts#L19)
+
 `useBreakpointReverse` is a React hook that checks if the current window size
 does *not* match a specified breakpoint. Internally, it uses the `useBreakpoint`
 hook with the `reverse` option enabled.
@@ -33,7 +35,3 @@ const isMobile = useBreakpointReverse("680px");
 const isDesktop = useBreakpointReverse({ max: "480px" });
 const isMobile = useBreakpointReverse({ min: "480px" });
 ```
-
-## Defined in
-
-[hooks/useBreakpointReverse.ts:19](https://github.com/saoudi-h/tw-screens/blob/71d2425cc2e58b55501e1e18610c4fc42dac0eb6/src/hooks/useBreakpointReverse.ts#L19)

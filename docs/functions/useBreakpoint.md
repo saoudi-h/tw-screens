@@ -6,7 +6,9 @@
 
 # Function: useBreakpoint()
 
-> **useBreakpoint**(`breakpoint`, `options`?): `boolean`
+> **useBreakpoint**(`breakpoint`, `options?`): `boolean`
+
+Defined in: [hooks/useBreakpoint.ts:32](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/hooks/useBreakpoint.ts#L32)
 
 React hook that checks if the current window size matches a specified breakpoint.
 
@@ -39,7 +41,3 @@ const isMobile = useBreakpoint("680px", { reverse: true });
 const isXS = useBreakpointReverse("480px");
 const isLandscape = useBreakpointReverse({ raw: "(orientation: landscape)" });
 ```
-
-## Defined in
-
-[hooks/useBreakpoint.ts:32](https://github.com/saoudi-h/tw-screens/blob/71d2425cc2e58b55501e1e18610c4fc42dac0eb6/src/hooks/useBreakpoint.ts#L32)
