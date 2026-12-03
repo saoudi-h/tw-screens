@@ -8,7 +8,7 @@
 
 > **ScreensConfig** = `string`[] \| readonly `string`[] \| [`KeyValuePair`](KeyValuePair.md)\<`string`, `string` \| [`Screen`](Screen.md) \| [`Screen`](Screen.md)[]\>
 
-Defined in: [utils/types.ts:30](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/utils/types.ts#L30)
+Defined in: [utils/types.ts:30](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/utils/types.ts#L30)
 
 Configures a set of screens for responsive breakpoints.
 - Can be an array or readonly array of screen strings.

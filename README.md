@@ -185,7 +185,7 @@ For more details, check the [documentation](./docs/README.md).
 Tailwind v4 moved screens from `tailwind.config.js` to CSS `@theme`. This package is deliberately **not** a replacement for responsive utilities:
 
 1. **CSS first**: prefer native utilities such as `hidden md:block` for anything visual. CSS is faster, does not re-render React trees and avoids SSR flashes.
-2. **Hooks only for logic**: mount or unmount a heavy component, swap a data source or run breakpoint-dependent logic — cases CSS cannot express.
+2. **Hooks only for logic**: mount or unmount a heavy component, swap a data source or run breakpoint-dependent logic. CSS cannot express those cases.
 3. **Separate concerns**: define visual breakpoints in CSS `@theme` and logical breakpoints with `create()` or `useBreakpoint()`. Duplicating a few values is preferable to coupling the two layers.
 
 ---

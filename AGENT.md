@@ -13,6 +13,7 @@ status: "active"
 
 - **Commits:** Conventional Commits
 - **Language:** English (project artifacts, code, docs); the maintainer may converse in French
+- **Prose style:** no em dashes in any project text (README, docs, protocol records, commit messages); follow the `stop-slop` skill for prose (cut filler, active voice, be specific). The dash-heavy style reads as machine-written.
 - **Tooling:** pnpm only (`pnpm@12.18.0`, `.nvmrc` 26.13.0); no global CLI installs
 - **Protocol:** Autonomos 0.8.5, artifact format 2; use `pnpm exec autonomos` and the project skills under `.agents/skills/`
 - **Changes:** keep protocol artifacts, worklogs and documentation in sync with code changes

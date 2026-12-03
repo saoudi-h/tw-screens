@@ -1,4 +1,4 @@
-# ADR-001 — Maintain tw-screens as a narrow conditional-rendering tool
+# ADR-001: Maintain tw-screens as a narrow conditional-rendering tool
 
 - Status: accepted (2026-12-03)
 - Scope: package purpose, public API direction and documentation stance
@@ -8,7 +8,7 @@
 
 ## Context
 
-Adoption is low. Tailwind v4 keeps screens in CSS `@theme`, so the historical value of sharing a JavaScript config with Tailwind has largely disappeared. The README already recommends native responsive utilities first. React still needs a JavaScript signal when a breakpoint decides whether to mount or unmount heavy components, render a different tree, or change logic — CSS cannot express that without shipping both trees.
+Adoption is low. Tailwind v4 keeps screens in CSS `@theme`, so the historical value of sharing a JavaScript config with Tailwind has largely disappeared. The README already recommends native responsive utilities first. React still needs a JavaScript signal when a breakpoint decides whether to mount or unmount heavy components, render a different tree, or change logic. CSS cannot express that without shipping both trees.
 
 ## Decision
 

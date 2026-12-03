@@ -2,7 +2,7 @@
 
 > Optional intake: open and accepted issues only. Resolved records move to `.autonomos/archive/closed/ISSUES.md`.
 
-## [ISS-01] — Decide the package's future in a CSS-first Tailwind world
+## [ISS-01] Decide the package's future in a CSS-first Tailwind world
 
 - Type: question
 - Status: accepted (maintain and reposition, 2026-12-03)

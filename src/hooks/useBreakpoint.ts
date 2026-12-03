@@ -19,7 +19,7 @@ export interface UseBreakpointOptions {
  * @param breakpoint - The breakpoint to match, which can be a string or an object defining screen size.
  * @param options - Optional settings to reverse the matching logic.
  * @returns `true` if the breakpoint is matched, `false` otherwise. Reverses the value if `reverse` is enabled.
- * On the server — and as the snapshot used during hydration — the hook returns `false`.
+ * On the server, and in the snapshot used during hydration, the hook returns `false`.
  *
  * @example
  * ```typescript

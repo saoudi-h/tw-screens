@@ -6,7 +6,7 @@
 
 # Class: BreakpointManager\<Screens\>
 
-Defined in: [managers/BreakpointManager.ts:13](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/managers/BreakpointManager.ts#L13)
+Defined in: [managers/BreakpointManager.ts:13](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/managers/BreakpointManager.ts#L13)
 
 Manages media query breakpoints and their states. Allows multiple instances
 and provides a singleton for handling unique screen configurations.
@@ -25,7 +25,7 @@ A configuration object or array defining breakpoints.
 
 > `static` **instances**: `Map`\<`string`, `BreakpointManager`\<`any`\>\>
 
-Defined in: [managers/BreakpointManager.ts:16](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/managers/BreakpointManager.ts#L16)
+Defined in: [managers/BreakpointManager.ts:16](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/managers/BreakpointManager.ts#L16)
 
 Map of instances for each unique screen configuration
 
@@ -35,7 +35,7 @@ Map of instances for each unique screen configuration
 
 > **cleanup**(): `void`
 
-Defined in: [managers/BreakpointManager.ts:94](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/managers/BreakpointManager.ts#L94)
+Defined in: [managers/BreakpointManager.ts:94](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/managers/BreakpointManager.ts#L94)
 
 Cleans up all event listeners and clears subscriptions, used primarily when resetting instances.
 
@@ -49,7 +49,7 @@ Cleans up all event listeners and clears subscriptions, used primarily when rese
 
 > **getAllBreakpointStates**(): `Readonly`\<`Record`\<`string`, `boolean`\>\>
 
-Defined in: [managers/BreakpointManager.ts:67](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/managers/BreakpointManager.ts#L67)
+Defined in: [managers/BreakpointManager.ts:67](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/managers/BreakpointManager.ts#L67)
 
 Retrieves the state of all breakpoints.
 
@@ -65,7 +65,7 @@ An object with breakpoint names as keys and their match state as values.
 
 > **getBreakpointState**(`name`): `boolean`
 
-Defined in: [managers/BreakpointManager.ts:56](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/managers/BreakpointManager.ts#L56)
+Defined in: [managers/BreakpointManager.ts:56](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/managers/BreakpointManager.ts#L56)
 
 Retrieves the current state (matched or not) for a specific breakpoint.
 
@@ -93,7 +93,7 @@ Will throw an error if the breakpoint name is not defined.
 
 > **subscribe**(`name`, `callback`): () => `void`
 
-Defined in: [managers/BreakpointManager.ts:78](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/managers/BreakpointManager.ts#L78)
+Defined in: [managers/BreakpointManager.ts:78](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/managers/BreakpointManager.ts#L78)
 
 Subscribes to changes for a specific breakpoint, triggering the callback when it changes.
 
@@ -127,7 +127,7 @@ Will throw an error if the breakpoint name is not defined.
 
 > `static` **getInstance**\<`Screens`\>(`screens`): `BreakpointManager`\<`Screens`\>
 
-Defined in: [managers/BreakpointManager.ts:40](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/managers/BreakpointManager.ts#L40)
+Defined in: [managers/BreakpointManager.ts:40](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/managers/BreakpointManager.ts#L40)
 
 Retrieves or creates a singleton instance of `BreakpointManager` for the given configuration.
 
@@ -157,7 +157,7 @@ The singleton `BreakpointManager` instance.
 
 > `static` **reset**(): `void`
 
-Defined in: [managers/BreakpointManager.ts:143](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/managers/BreakpointManager.ts#L143)
+Defined in: [managers/BreakpointManager.ts:143](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/managers/BreakpointManager.ts#L143)
 
 Resets all BreakpointManager instances by clearing subscriptions and cleaning up listeners.
 

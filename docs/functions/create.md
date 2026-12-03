@@ -8,7 +8,7 @@
 
 > **create**\<`Screens`\>(`screens?`): [`CreateResult`](../interfaces/CreateResult.md)\<`Screens`\>
 
-Defined in: [managers/create.ts:91](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/managers/create.ts#L91)
+Defined in: [managers/create.ts:91](https://github.com/saoudi-h/tw-screens/blob/4c6cee1727df2deceda6db08c7766021928ee77c/src/managers/create.ts#L91)
 
 Generates a set of hooks for managing screen breakpoints.
 

@@ -4,7 +4,7 @@
 
 ## Closed 2026-12-03
 
-## [ISS-04] — Protocol records and toolchain metadata lag the project
+## [ISS-04] Protocol records and toolchain metadata lag the project
 
 - Type: problem
 - Status: resolved
@@ -16,7 +16,7 @@
 
 ## Closed 2026-12-03
 
-## [ISS-02] — Published docs do not match the actual package surface
+## [ISS-02] Published docs do not match the actual package surface
 
 - Type: problem
 - Status: resolved
@@ -28,7 +28,7 @@
 
 ## Closed 2026-12-03
 
-## [ISS-03] — Two overlapping breakpoint engines with different semantics
+## [ISS-03] Two overlapping breakpoint engines with different semantics
 
 - Type: problem
 - Status: resolved
