@@ -38,8 +38,7 @@ status: "active"
 ## ⚠️ Known Constraints
 
 - The root `exports` map is the only supported import path; do not advertise a `tw-screens/hooks` subpath without adding it to the package and tests.
-- Two breakpoint engines coexist with different SSR behavior; the server snapshot of `useBreakpoint` is `false`. Any change must keep hydration semantics explicit and tested.
-- `BreakpointManager` instances are cached by `JSON.stringify(screens)` and are not evicted; inline configurations accumulate until `reset()`.
+- One breakpoint model since CORE-01: `src/utils/mediaQueryStore.ts` owns every `MediaQueryList`, reference-counted per unique query string; `useBreakpoint` and `BreakpointManager` both subscribe through it. The SSR contract is a single rule: any breakpoint read outside a browser yields `false`, used as the hooks' server snapshot.
 - Tailwind v4 keeps screens in CSS `@theme`; the old shared `tailwind.config.js` workflow is historical, not current guidance.
 - Published engine support must reflect the installed dev toolchain (Node 22.22.2+ or 24.15+; no Node 23).
 - Keep TypeScript on 6.0.x: `typescript-eslint` declares `typescript <6.1.0` and rejects TS 7.0. Peer warnings from `eslint-plugin-jsx-a11y` (ESLint <=9) and `@tala-tools/tsdown` (tsdown 0.21.7) are upstream and tolerated while lint, build, tests and typecheck pass.

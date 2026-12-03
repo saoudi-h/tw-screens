@@ -1,5 +1,6 @@
 import { BreakpointManager } from '@/managers'
-import { describe, beforeEach, afterEach, it, expect, vi } from 'vitest'
+import { resetMediaQueryStore } from '@/utils/mediaQueryStore'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 describe('BreakpointManager', () => {
     type MediaQueryCallbacks = {
@@ -172,6 +173,26 @@ describe('BreakpointManager', () => {
             const manager = BreakpointManager.getInstance(screens)
 
             expect(manager.getBreakpointState('sm')).toBe(false)
+        })
+    })
+
+    describe('Shared media queries', () => {
+        it('should observe the same query once across different managers', () => {
+            vi.unstubAllGlobals()
+            resetMediaQueryStore()
+            const query = '(min-width: 640px)'
+            ;(globalThis as any).mediaQueryLists.clear()
+
+            const managerA = BreakpointManager.getInstance({ sm: '640px' })
+            const managerB = BreakpointManager.getInstance({ sm2: '640px' })
+
+            expect((globalThis as any).mediaQueryLists.get(query).listeners).toHaveLength(1)
+
+            managerA.subscribe('sm', () => {})
+            setScreenWidth(1200)
+
+            expect(managerA.getBreakpointState('sm')).toBe(true)
+            expect(managerB.getBreakpointState('sm2')).toBe(true)
         })
     })
 

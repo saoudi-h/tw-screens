@@ -8,7 +8,7 @@
 
 > **useBreakpointReverse**(`breakpoint`): `boolean`
 
-Defined in: [hooks/useBreakpointReverse.ts:19](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/hooks/useBreakpointReverse.ts#L19)
+Defined in: [hooks/useBreakpointReverse.ts:19](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/hooks/useBreakpointReverse.ts#L19)
 
 `useBreakpointReverse` is a React hook that checks if the current window size
 does *not* match a specified breakpoint. Internally, it uses the `useBreakpoint`

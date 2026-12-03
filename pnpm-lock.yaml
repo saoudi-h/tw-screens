@@ -233,7 +233,11 @@ importers:
 >>>>>>> 5e95d67 (chore: pin TypeScript to 6.0.x and scope Vitest test discovery)
       '@tala-tools/prettier':
         specifier: ^0.0.5
+<<<<<<< HEAD
         version: 0.0.5(prettier@3.10.1)
+=======
+        version: 0.0.5(prettier-plugin-organize-imports@4.3.0(prettier@3.9.10)(typescript@6.0.3))(prettier@3.9.10)
+>>>>>>> 4c6cee1 (refactor: unify breakpoint engines on a shared media-query store (CORE-01))
       '@tala-tools/tsconfig':
         specifier: ^0.1.0
         version: 0.1.2
@@ -281,8 +285,16 @@ importers:
         specifier: ^17.0.0
         version: 17.6.3
       prettier:
+<<<<<<< HEAD
         specifier: 3.10.1
         version: 3.10.1
+=======
+        specifier: 3.9.10
+        version: 3.9.10
+      prettier-plugin-organize-imports:
+        specifier: ^4.3.0
+        version: 4.3.0(prettier@3.9.10)(typescript@6.0.3)
+>>>>>>> 4c6cee1 (refactor: unify breakpoint engines on a shared media-query store (CORE-01))
       react:
         specifier: ^19.1.1
         version: 19.3.1
@@ -3477,8 +3489,23 @@ packages:
     resolution: {integrity: sha512-E6rsNU1QNJgB3sjj7OANinGncFKuK+164sLXw1/CqBjj/EkXSoSdHCtWQGBNlREIGLnL7IEUEGa08YFVUbrhVg==}
     engines: {node: '>=16'}
 
+<<<<<<< HEAD
   prettier@3.10.1:
     resolution: {integrity: sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==}
+=======
+  prettier-plugin-organize-imports@4.3.0:
+    resolution: {integrity: sha512-FxFz0qFhyBsGdIsb697f/EkvHzi5SZOhWAjxcx2dLt+Q532bAlhswcXGYB1yzjZ69kW8UoadFBw7TyNwlq96Iw==}
+    peerDependencies:
+      prettier: '>=2.0'
+      typescript: '>=2.9'
+      vue-tsc: ^2.1.0 || 3
+    peerDependenciesMeta:
+      vue-tsc:
+        optional: true
+
+  prettier@3.9.10:
+    resolution: {integrity: sha512-skGHTH1Yb9QvaTC4hWnRTzEYtCpApF0UMBPz+t/0ZPzP8ihefo/btKd+QA7pUE0fEwA1SbS/NmhyEcstdXOIdA==}
+>>>>>>> 4c6cee1 (refactor: unify breakpoint engines on a shared media-query store (CORE-01))
     engines: {node: '>=14'}
     hasBin: true
 
@@ -5538,9 +5565,17 @@ snapshots:
       - turbo
       - typescript
 
+<<<<<<< HEAD
   '@tala-tools/prettier@0.0.5(prettier@3.10.1)':
     dependencies:
       prettier: 3.10.1
+=======
+  '@tala-tools/prettier@0.0.5(prettier-plugin-organize-imports@4.3.0(prettier@3.9.10)(typescript@6.0.3))(prettier@3.9.10)':
+    dependencies:
+      prettier: 3.9.10
+    optionalDependencies:
+      prettier-plugin-organize-imports: 4.3.0(prettier@3.9.10)(typescript@6.0.3)
+>>>>>>> 4c6cee1 (refactor: unify breakpoint engines on a shared media-query store (CORE-01))
 
   '@tala-tools/tsconfig@0.1.2': {}
 
@@ -7713,7 +7748,16 @@ snapshots:
 
   presentable-error@0.0.1: {}
 
+<<<<<<< HEAD
   prettier@3.10.1: {}
+=======
+  prettier-plugin-organize-imports@4.3.0(prettier@3.9.10)(typescript@6.0.3):
+    dependencies:
+      prettier: 3.9.10
+      typescript: 6.0.3
+
+  prettier@3.9.10: {}
+>>>>>>> 4c6cee1 (refactor: unify breakpoint engines on a shared media-query store (CORE-01))
 
   pretty-format@27.5.1:
     dependencies:

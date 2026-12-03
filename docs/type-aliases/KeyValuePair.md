@@ -8,7 +8,7 @@
 
 > **KeyValuePair**\<`K`, `V`\> = `Record`\<`K`, `V`\>
 
-Defined in: [utils/types.ts:6](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/utils/types.ts#L6)
+Defined in: [utils/types.ts:6](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/utils/types.ts#L6)
 
 Type representing a key-value pair where keys are of type `K` (default: `string`)
 and values are of type `V` (default: `string`).

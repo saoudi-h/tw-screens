@@ -196,8 +196,8 @@ Tailwind v4 moved screens from `tailwind.config.js` to CSS `@theme`. This packag
 
 - **Type safety**: breakpoint names are inferred from your configuration.
 - **Narrow scope**: conditional rendering and logic, not visual styling.
-- **Performance**: typed hooks share one `BreakpointManager` per configuration; ad-hoc hooks own a single media query.
-- **SSR aware**: explicit `false` server snapshot with client-side update.
+- **Performance**: typed hooks share one `BreakpointManager` per configuration; every distinct media query is observed once and reference-counted across all hooks, with its listener released when the last consumer unmounts.
+- **SSR aware**: explicit `false` server snapshot with client-side update. Every breakpoint read outside a browser yields `false`; the client value is applied after hydration.
 - **No runtime dependencies** beyond the React peer.
 
 ---

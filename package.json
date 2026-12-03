@@ -96,6 +96,7 @@
         "jsdom": "^31.0.0",
         "lint-staged": "^17.0.0",
         "prettier": "3.10.1",
+        "prettier-plugin-organize-imports": "^4.3.0",
         "react": "^19.1.1",
         "react-dom": "^19.1.1",
         "semantic-release": "^26.0.0",

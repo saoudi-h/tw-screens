@@ -4,6 +4,10 @@
 
 # tw-screens
 
+## Classes
+
+- [BreakpointManager](classes/BreakpointManager.md)
+
 ## Interfaces
 
 - [CreateResult](interfaces/CreateResult.md)
@@ -12,6 +16,7 @@
 
 ## Type Aliases
 
+- [Callback](type-aliases/Callback.md)
 - [DependencyList](type-aliases/DependencyList.md)
 - [KeyValuePair](type-aliases/KeyValuePair.md)
 - [Screen](type-aliases/Screen.md)

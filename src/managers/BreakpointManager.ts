@@ -1,7 +1,8 @@
-import { generateMediaQuery } from '@/utils'
+import { generateMediaQuery, subscribeToMediaQuery } from '@/utils'
 import type { ScreensConfig, ScreenValue } from '@/utils/types'
 
-type Callback = () => void
+/** Function called when a breakpoint's match state changes. */
+export type Callback = () => void
 
 /**
  * Manages media query breakpoints and their states. Allows multiple instances
@@ -11,7 +12,7 @@ type Callback = () => void
  */
 export class BreakpointManager<Screens extends ScreensConfig> {
     /** Map of instances for each unique screen configuration */
-     
+
     static instances = new Map<string, BreakpointManager<any>>()
 
     /** Stores the current match state for each breakpoint */
@@ -20,10 +21,7 @@ export class BreakpointManager<Screens extends ScreensConfig> {
     /** Holds subscribers for each breakpoint, storing callback functions */
     private readonly subscribers: Record<string, Set<Callback>> = {}
 
-    /** Maintains `MediaQueryList` objects for each breakpoint */
-    private readonly mediaQueryLists: Record<string, MediaQueryList> = {}
-
-    /** Holds cleanup functions to remove event listeners for each breakpoint */
+    /** Holds release functions for the shared media-query subscriptions of each breakpoint */
     private readonly cleanupListeners: Record<string, () => void> = {}
 
     /**
@@ -44,11 +42,6 @@ export class BreakpointManager<Screens extends ScreensConfig> {
     ): BreakpointManager<Screens> {
         const key = JSON.stringify(screens)
         if (!this.instances.has(key)) {
-            if (this.instances.size > 10) {
-                console.warn(
-                    '[tw-screens] High number of BreakpointManager instances detected. Ensure you are calling `create()` at the module level and not inside components to avoid memory leaks.'
-                )
-            }
             this.instances.set(key, new BreakpointManager(screens))
         }
         return this.instances.get(key)!
@@ -126,24 +119,14 @@ export class BreakpointManager<Screens extends ScreensConfig> {
     private setupBreakpoint(name: string, screenValue: ScreenValue): void {
         const mediaQuery = generateMediaQuery(screenValue)
 
-        if (typeof window !== 'undefined') {
-            const mql = window.matchMedia(mediaQuery)
-            this.mediaQueryLists[name] = mql
-            this.breakpointsState[name] = mql.matches
-            this.subscribers[name] = new Set()
+        const subscription = subscribeToMediaQuery(mediaQuery, matches => {
+            this.breakpointsState[name] = matches
+            this.notifySubscribers(name)
+        })
 
-            const listener = (event: MediaQueryListEvent) => {
-                this.breakpointsState[name] = event.matches
-                this.notifySubscribers(name)
-            }
-
-            mql.addEventListener('change', listener)
-            this.cleanupListeners[name] = () => mql.removeEventListener('change', listener)
-        } else {
-            this.breakpointsState[name] = false
-            this.subscribers[name] = new Set()
-            this.cleanupListeners[name] = () => {}
-        }
+        this.breakpointsState[name] = subscription.matches
+        this.subscribers[name] = new Set()
+        this.cleanupListeners[name] = () => subscription.release()
     }
 
     /**

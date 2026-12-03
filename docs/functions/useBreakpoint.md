@@ -8,7 +8,7 @@
 
 > **useBreakpoint**(`breakpoint`, `options?`): `boolean`
 
-Defined in: [hooks/useBreakpoint.ts:32](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/hooks/useBreakpoint.ts#L32)
+Defined in: [hooks/useBreakpoint.ts:33](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/hooks/useBreakpoint.ts#L33)
 
 React hook that checks if the current window size matches a specified breakpoint.
 
@@ -31,6 +31,7 @@ Optional settings to reverse the matching logic.
 `boolean`
 
 `true` if the breakpoint is matched, `false` otherwise. Reverses the value if `reverse` is enabled.
+On the server — and as the snapshot used during hydration — the hook returns `false`.
 
 ## Example
 

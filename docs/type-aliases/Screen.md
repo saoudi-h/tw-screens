@@ -8,7 +8,7 @@
 
 > **Screen** = \{ `raw`: `string`; \} \| \{ `min`: `string`; \} \| \{ `max`: `string`; \} \| \{ `max`: `string`; `min`: `string`; \}
 
-Defined in: [utils/types.ts:18](https://github.com/saoudi-h/tw-screens/blob/622ccf27cd11f576189098d33f9bfa6e481d7e34/src/utils/types.ts#L18)
+Defined in: [utils/types.ts:18](https://github.com/saoudi-h/tw-screens/blob/5d30350498fe49cfa8cabd87f03a81a0bb08b011/src/utils/types.ts#L18)
 
 Defines the structure of a screen configuration object used in responsive design.
 

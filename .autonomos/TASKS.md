@@ -7,11 +7,7 @@
 
 ## Current direction
 
-Maintain and reposition `tw-screens` around conditional rendering of heavy components under Tailwind v4 CSS-first. Refresh protocol context first, align docs and the published decision second, then reconcile the two breakpoint engines.
-
-## 🚀 Active
-
-- [ ] **[CORE-01]** Unify breakpoint engines and define SSR semantics `Priority: 🔵 Medium` `Complexity: M` — ISS-03
+`tw-screens` is maintained and repositioned around conditional rendering under Tailwind v4 (ADR-001); internals unified on one shared media-query store with an explicit `false` SSR contract (ADR-002). No open tasks: new work enters through `/issue` + `/task`.
 
 ## 🔮 Backlog
 

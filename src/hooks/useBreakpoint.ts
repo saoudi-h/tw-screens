@@ -1,6 +1,6 @@
 import type { ScreenValue } from '@/utils'
+import { generateMediaQuery, getMediaQueryMatches, subscribeToMediaQuery } from '@/utils'
 import { useCallback, useMemo, useSyncExternalStore } from 'react'
-import { generateMediaQuery } from '@/utils'
 
 /**
  * Options for the `useBreakpoint` hook to customize behavior.
@@ -19,6 +19,7 @@ export interface UseBreakpointOptions {
  * @param breakpoint - The breakpoint to match, which can be a string or an object defining screen size.
  * @param options - Optional settings to reverse the matching logic.
  * @returns `true` if the breakpoint is matched, `false` otherwise. Reverses the value if `reverse` is enabled.
+ * On the server — and as the snapshot used during hydration — the hook returns `false`.
  *
  * @example
  * ```typescript
@@ -34,18 +35,13 @@ export function useBreakpoint(breakpoint: ScreenValue, options?: UseBreakpointOp
 
     const subscribe = useCallback(
         (callback: () => void) => {
-            if (typeof window === 'undefined') return () => {}
-            const mql = window.matchMedia(mediaQuery)
-            mql.addEventListener('change', callback)
-            return () => mql.removeEventListener('change', callback)
+            const subscription = subscribeToMediaQuery(mediaQuery, callback)
+            return () => subscription.release()
         },
         [mediaQuery]
     )
 
-    const getSnapshot = useCallback(() => {
-        if (typeof window === 'undefined') return false
-        return window.matchMedia(mediaQuery).matches
-    }, [mediaQuery])
+    const getSnapshot = useCallback(() => getMediaQueryMatches(mediaQuery), [mediaQuery])
 
     const matches = useSyncExternalStore(
         subscribe,

@@ -1,9 +1,8 @@
-import { renderHook } from '@testing-library/react'
+import { act, renderHook } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useBreakpoint, useBreakpointReverse } from '../src/hooks'
-import { describe, it, expect, vi, afterEach } from 'vitest'
 
 declare global {
-     
     var setScreenWidth: (width: number) => void
 }
 
@@ -110,6 +109,33 @@ describe('useBreakpointReverse', () => {
 
         const { result } = renderHook(() => useBreakpointReverse({ raw: '(min-width: 768px)' }))
         expect(result.current).toBe(true)
+    })
+})
+
+describe('Shared media query subscriptions', () => {
+    it('should observe a query once for multiple hooks and release it on unmount', () => {
+        setScreenWidth(800)
+
+        const query = '(min-width: 1024px)'
+        const first = renderHook(() => useBreakpoint('1024px'))
+        const second = renderHook(() => useBreakpoint('1024px'))
+
+        const listeners = (globalThis as any).mediaQueryLists.get(query).listeners as unknown[]
+        expect(listeners).toHaveLength(1)
+        expect(first.result.current).toBe(false)
+        expect(second.result.current).toBe(false)
+
+        act(() => {
+            setScreenWidth(1200)
+        })
+        expect(first.result.current).toBe(true)
+        expect(second.result.current).toBe(true)
+
+        first.unmount()
+        second.unmount()
+        expect((globalThis as any).mediaQueryLists.get(query).listeners as unknown[]).toHaveLength(
+            0
+        )
     })
 })
 
