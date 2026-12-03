@@ -35,5 +35,8 @@ jobs:
             - name: Run release
               env:
                   GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
-                  NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+              # npm publish uses OIDC trusted publishing (id-token: write above):
+              # no NPM_TOKEN secret. Requires the package to trust this workflow
+              # on npmjs.com (Settings > Trusted publisher: saoudi-h/tw-screens,
+              # workflow release.yml) and npm >= 11.5.1 (bundled with Node 26).
               run: pnpx semantic-release
