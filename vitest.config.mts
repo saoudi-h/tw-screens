@@ -19,7 +19,8 @@ export default defineConfig({
             ],
             include: ['src/**/*.ts', 'src/**/*.tsx'],
         },
-        exclude: ['node_modules', 'dist', 'vitest.config.mts', 'examples'],
+        include: ['__tests__/**/*.test.{ts,tsx}', 'src/**/*.test.{ts,tsx}'],
+        exclude: ['**/node_modules/**', 'dist', 'vitest.config.mts', 'examples', '.opencode/**'],
     },
     resolve: {
         alias: {
