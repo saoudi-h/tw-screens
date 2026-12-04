@@ -18,8 +18,8 @@ Leave out chronology, plans, file lists, restated task/issue/commit text, explan
 
 ## STEP 2 — Consolidate knowledge
 
-For each candidate ask: **Would this still guide a different future task?** Then: does it apply to most tasks in this scope, already exist, replace a claim, or belong in a narrower scope?
-
+- Before closing, check the user messages for writing preferences meant for future work. Record each new or changed preference in root `PERSONA.md`, even if it already guided this draft. Preserve its audience and scope. Keep one-off edits in the requested text. Consolidate within 4,000 bytes.
+- For each candidate ask: **Would this still guide a different future task?** Then: does it apply to most tasks in this scope, already exist, replace a claim, or belong in a narrower scope?
 - Keep observations, measurements, chronology and completed actions in the worklog; update existing component documentation for operational explanation.
 - Route stable operating guidance to the narrowest `AGENT.md`; tool-, component- or incident-specific knowledge goes to a local `AGENT.md` or project documentation. Root `AGENT.md` stays under 8,000 bytes, local ones under 4,000: consolidate before adding.
 - Route target requirements to `specs/` and decision rationale to `decisions/`; update existing knowledge instead of duplicating it.
