@@ -210,8 +210,8 @@ importers:
         specifier: ^0.3.0
         version: 0.3.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(tailwindcss@4.3.5)(turbo@2.11.13)(typescript@6.0.3)
       '@tala-tools/prettier':
-        specifier: ^0.0.5
-        version: 0.0.5(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier@3.10.2)
+        specifier: ^0.1.0
+        version: 0.1.0(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier@3.10.2)
       '@tala-tools/tsconfig':
         specifier: ^0.1.0
         version: 0.1.2
@@ -955,9 +955,9 @@ packages:
       tailwindcss:
         optional: true
 
-  '@tala-tools/prettier@0.0.5':
-    resolution: {integrity: sha512-4/OcbcEZw4VTRIi8syAsGK7KjWl7k087Gc/x6q3Gf7Yy3dMVWXvaOiyyQzt/Vjp2OZbRZlN75JssYTsoWwaRhg==}
-    engines: {node: '>=20.19.0'}
+  '@tala-tools/prettier@0.1.0':
+    resolution: {integrity: sha512-+VLcurEvSN7IABer7GDw0PcuBg+Jgx7KKEVjSCnfbEwpJN/DO2cweya/XmVvH+q3HVN8aq92toZLLUD3hYXFLg==}
+    engines: {node: ^24.11.0 || >=26.0.0}
     peerDependencies:
       prettier: ^3.7.4
       prettier-plugin-organize-imports: ^4.3.0
@@ -4683,7 +4683,7 @@ snapshots:
       - turbo
       - typescript
 
-  '@tala-tools/prettier@0.0.5(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier@3.10.2)':
+  '@tala-tools/prettier@0.1.0(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier@3.10.2)':
     dependencies:
       prettier: 3.10.2
     optionalDependencies:
