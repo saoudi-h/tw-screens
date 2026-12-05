@@ -216,8 +216,8 @@ importers:
         specifier: ^0.1.0
         version: 0.1.2
       '@tala-tools/tsdown':
-        specifier: ^0.1.5
-        version: 0.1.11(rolldown@1.3.4)(tsdown@0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))
+        specifier: ^0.2.0
+        version: 0.2.0(rolldown@1.3.4)(tsdown@0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.6.0(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))
       '@testing-library/jest-dom':
         specifier: ^8.0.0
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
@@ -274,7 +274,7 @@ importers:
         version: 4.3.5
       tsdown:
         specifier: ^0.23.0
-        version: 0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1)))
+        version: 0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.6.0(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1)))
       typedoc:
         specifier: ^0.28.10
         version: 0.28.20(typescript@6.0.3)
@@ -969,11 +969,11 @@ packages:
     resolution: {integrity: sha512-d2eVAyu3KF0IwbGdgJnLkFEQxgRd799DaNlLP+Kfhd6qQY9ZNTyaf88vmxXD0EjFbdaeh8ubAy1EjGb6RQ0wQw==}
     engines: {node: '>=20.19.0'}
 
-  '@tala-tools/tsdown@0.1.11':
-    resolution: {integrity: sha512-m55mHwIcegIX9peSNI0ETDN9m67pDeFeZmbRbUL4Ymt51HbK4WTYCBhxKWUPTkONrLGJ+t06j70kFVI74cxhWQ==}
-    engines: {node: '>=20.19.0'}
+  '@tala-tools/tsdown@0.2.0':
+    resolution: {integrity: sha512-JpTSwUsErxLNKRA1o1V6YD3GAOLFR3pHpv167uIIr1W8qh/Nyouw54FtfcDUQMxd/HrMqk8Ejezb5mLQTm0L2w==}
+    engines: {node: ^24.11.0 || >=26.0.0}
     peerDependencies:
-      tsdown: 0.21.7
+      tsdown: 0.23.8
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -3644,9 +3644,9 @@ packages:
     resolution: {integrity: sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==}
     engines: {node: '>= 10.0.0'}
 
-  unplugin-unused@0.5.7:
-    resolution: {integrity: sha512-quvqrHs6mPhk1hjbGwMoypXfagveue+/22dtgDrEzc2K9485ZAsnVfq7iYIgv7FwooiRa6+HDaLWgK2IavN+2g==}
-    engines: {node: '>=20.19.0'}
+  unplugin-unused@0.6.0:
+    resolution: {integrity: sha512-ov+8yoEs5lyCjK7AqSUmpLuyEhtHwKtNtc1PrpwJVCNQjv+Dins4+7e1+ej57yo8lfiW/zOr9FAEmNmjgU+hFQ==}
+    engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
 
   unplugin@3.7.0:
     resolution: {integrity: sha512-GrM2uq3DQo3hvLU2FjeYhooJ8BY9N6j1Fbzgx7Pta3VVJevsD3VP4dPjZkZOS0mLvN8w9zzr9OlP+31bSMyuLw==}
@@ -4691,11 +4691,11 @@ snapshots:
 
   '@tala-tools/tsconfig@0.1.2': {}
 
-  '@tala-tools/tsdown@0.1.11(rolldown@1.3.4)(tsdown@0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))':
+  '@tala-tools/tsdown@0.2.0(rolldown@1.3.4)(tsdown@0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.6.0(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       publint: 0.3.25
-      tsdown: 0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1)))
-      unplugin-unused: 0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))
+      tsdown: 0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.6.0(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1)))
+      unplugin-unused: 0.6.0(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@farmfe/core'
       - '@rsbuild/core'
@@ -7200,7 +7200,7 @@ snapshots:
       minimist: 1.2.8
       strip-bom: 3.0.0
 
-  tsdown@0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))):
+  tsdown@0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.6.0(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))):
     dependencies:
       cac: 7.1.1
       defu: 6.1.7
@@ -7219,7 +7219,7 @@ snapshots:
     optionalDependencies:
       publint: 0.3.25
       typescript: 6.0.3
-      unplugin-unused: 0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))
+      unplugin-unused: 0.6.0(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))
     transitivePeerDependencies:
       - '@volar/typescript'
       - '@vue/language-core'
@@ -7351,7 +7351,7 @@ snapshots:
 
   universalify@2.0.1: {}
 
-  unplugin-unused@0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1)):
+  unplugin-unused@0.6.0(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1)):
     dependencies:
       empathic: 2.1.0
       escape-string-regexp: 5.0.0
