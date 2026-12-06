@@ -213,8 +213,8 @@ importers:
         specifier: ^0.1.0
         version: 0.1.0(prettier-plugin-organize-imports@4.3.0(prettier@3.10.2)(typescript@6.0.3))(prettier@3.10.2)
       '@tala-tools/tsconfig':
-        specifier: ^0.1.0
-        version: 0.1.2
+        specifier: ^0.2.0
+        version: 0.2.0
       '@tala-tools/tsdown':
         specifier: ^0.1.5
         version: 0.1.11(rolldown@1.3.4)(tsdown@0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))
@@ -965,9 +965,9 @@ packages:
       prettier-plugin-organize-imports:
         optional: true
 
-  '@tala-tools/tsconfig@0.1.2':
-    resolution: {integrity: sha512-d2eVAyu3KF0IwbGdgJnLkFEQxgRd799DaNlLP+Kfhd6qQY9ZNTyaf88vmxXD0EjFbdaeh8ubAy1EjGb6RQ0wQw==}
-    engines: {node: '>=20.19.0'}
+  '@tala-tools/tsconfig@0.2.0':
+    resolution: {integrity: sha512-J1H7+sRRlkKL9/hn7Ze+TOFKiFbsTtWheOChR8hAPRc98+PFcw40GLeWgGqZX9J+72gpT3SXeWb8K5+2c5R/ig==}
+    engines: {node: ^24.11.0 || >=26.0.0}
 
   '@tala-tools/tsdown@0.1.11':
     resolution: {integrity: sha512-m55mHwIcegIX9peSNI0ETDN9m67pDeFeZmbRbUL4Ymt51HbK4WTYCBhxKWUPTkONrLGJ+t06j70kFVI74cxhWQ==}
@@ -4689,7 +4689,7 @@ snapshots:
     optionalDependencies:
       prettier-plugin-organize-imports: 4.3.0(prettier@3.10.2)(typescript@6.0.3)
 
-  '@tala-tools/tsconfig@0.1.2': {}
+  '@tala-tools/tsconfig@0.2.0': {}
 
   '@tala-tools/tsdown@0.1.11(rolldown@1.3.4)(tsdown@0.23.8(publint@0.3.25)(typescript@6.0.3)(unplugin-unused@0.5.7(rolldown@1.3.4)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
