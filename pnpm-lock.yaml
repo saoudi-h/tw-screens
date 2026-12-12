@@ -186,8 +186,8 @@ importers:
   .:
     devDependencies:
       '@autonomos/cli':
-        specifier: ^0.9.0
-        version: 0.9.0
+        specifier: ^0.10.0
+        version: 0.10.2
       '@semantic-release/changelog':
         specifier: ^7.0.0
         version: 7.0.0(semantic-release@26.0.2(supports-color@7.2.0))
@@ -305,12 +305,12 @@ packages:
   '@adobe/css-tools@4.5.0':
     resolution: {integrity: sha512-6OzddxPio9UiWTCemp4N8cYLV2ZN1ncRnV1cVGtve7dhPOtRkleRyx32GQCYSwDYgaHU3USMm84tNsvKzRCa1Q==}
 
-  '@autonomos/cli@0.9.0':
-    resolution: {integrity: sha512-FDEGYhgbsoUh1fxac2U6wH5vdnaBeZPCsxn8ygsXjob5Rm+9hZweMVgLsTywkF6WmSeHNWF5nD3tHdiRoAXysw==}
+  '@autonomos/cli@0.10.2':
+    resolution: {integrity: sha512-eQ5KcA6T8JMdOBIAVR8xVbyp/jjLaB3tizr/tI3ZPkxVvqgZhVOzzTFnAgnPEW5Edcl9SWP6FRWIs4GUa3Ji8A==}
     hasBin: true
 
-  '@autonomos/core@0.9.0':
-    resolution: {integrity: sha512-rLQJe1jUh7VvcTx4g1rXQHFYYysF53kQHDmh80J+9MKSH0+1dZPctQpj++D/8OzdtQXRjal/MRuXC6qISeXLgg==}
+  '@autonomos/core@0.10.2':
+    resolution: {integrity: sha512-PKi1pSRZXW3u3VubSm8YX/CG02I64Ia82eioF49MKOsiwqxYWuBsA+5EHnuKrM54dRJi9Pq5tm/GAPrIqfaSoQ==}
 
   '@babel/code-frame@7.29.7':
     resolution: {integrity: sha512-Aup7aUOfpbAUg2ROOJN6Iw5f9DMBlzu0mIkm/malLQFN/YQgO48wCj0Kxa3sEHJvPVFg7siR+qRInwXd2qhQKw==}
@@ -4067,16 +4067,16 @@ snapshots:
 
   '@adobe/css-tools@4.5.0': {}
 
-  '@autonomos/cli@0.9.0':
+  '@autonomos/cli@0.10.2':
     dependencies:
-      '@autonomos/core': 0.9.0
+      '@autonomos/core': 0.10.2
       '@inquirer/prompts': 7.10.1
       commander: 14.0.3
       picocolors: 1.1.1
     transitivePeerDependencies:
       - '@types/node'
 
-  '@autonomos/core@0.9.0':
+  '@autonomos/core@0.10.2':
     dependencies:
       js-yaml: 4.1.0
       zod: 3.24.1
