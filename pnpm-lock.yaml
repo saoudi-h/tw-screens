@@ -217,7 +217,7 @@ importers:
         version: 0.2.0
       '@tala-tools/tsdown':
         specifier: ^0.2.0
-        version: 0.2.0(rolldown@1.5.0)(tsdown@0.23.10(publint@0.3.25)(typescript@7.1.2)(unplugin-unused@0.6.0(rolldown@1.5.0)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))
+        version: 0.2.1(rolldown@1.5.0)(tsdown@0.23.10(publint@0.3.25)(typescript@7.1.2)(unplugin-unused@0.6.0(rolldown@1.5.0)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))
       '@testing-library/jest-dom':
         specifier: ^8.0.0
         version: 8.0.0(@testing-library/dom@10.4.2)(vitest@5.1.2)
@@ -1057,11 +1057,11 @@ packages:
     resolution: {integrity: sha512-J1H7+sRRlkKL9/hn7Ze+TOFKiFbsTtWheOChR8hAPRc98+PFcw40GLeWgGqZX9J+72gpT3SXeWb8K5+2c5R/ig==}
     engines: {node: ^24.11.0 || >=26.0.0}
 
-  '@tala-tools/tsdown@0.2.0':
-    resolution: {integrity: sha512-JpTSwUsErxLNKRA1o1V6YD3GAOLFR3pHpv167uIIr1W8qh/Nyouw54FtfcDUQMxd/HrMqk8Ejezb5mLQTm0L2w==}
+  '@tala-tools/tsdown@0.2.1':
+    resolution: {integrity: sha512-ZcHaiWRB68y0qDU1SD/SFuvGelHz+ARdFqIu9gI1lNRtzWtqJQIqZRC0jLhxIvs1epoBG9/wZo9unk5bsQFhvA==}
     engines: {node: ^24.11.0 || >=26.0.0}
     peerDependencies:
-      tsdown: 0.23.8
+      tsdown: 0.23.10
 
   '@testing-library/dom@10.4.2':
     resolution: {integrity: sha512-yzr2S9HyAIdhz2/6qHgbs665Q7PKVcDF05vsOlHPxG1mo36gKVesdYVeDLnXgfjJ03CrKRk08knc6+E/9m8v2Q==}
@@ -4510,7 +4510,7 @@ snapshots:
 
   '@publint/pack@0.1.7':
     dependencies:
-      tinyexec: 1.4.0
+      tinyexec: 1.5.1
 
   '@quansync/fs@1.1.0':
     dependencies:
@@ -4825,7 +4825,7 @@ snapshots:
 
   '@tala-tools/tsconfig@0.2.0': {}
 
-  '@tala-tools/tsdown@0.2.0(rolldown@1.5.0)(tsdown@0.23.10(publint@0.3.25)(typescript@7.1.2)(unplugin-unused@0.6.0(rolldown@1.5.0)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))':
+  '@tala-tools/tsdown@0.2.1(rolldown@1.5.0)(tsdown@0.23.10(publint@0.3.25)(typescript@7.1.2)(unplugin-unused@0.6.0(rolldown@1.5.0)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))))(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1))':
     dependencies:
       publint: 0.3.25
       tsdown: 0.23.10(publint@0.3.25)(typescript@7.1.2)(unplugin-unused@0.6.0(rolldown@1.5.0)(vite@8.4.1(jiti@2.7.0)(yaml@2.9.1)))
